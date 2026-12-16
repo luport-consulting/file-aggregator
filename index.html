@@ -138,6 +138,7 @@ function fromParent(e){
 window.addEventListener('message',function(e){
   if(!e.data||!fromParent(e))return;
   if(e.data.type==='luport:lang'&&(e.data.lang==='de'||e.data.lang==='en'))setLang(e.data.lang);
+  if(e.data.type==='luport:embedded')document.documentElement.classList.add('luport-embedded');
   if(e.data.type==='luport:measure')send();
 });
 /* report own height to the host page so the iframe can size itself (no inner scrollbar) */
